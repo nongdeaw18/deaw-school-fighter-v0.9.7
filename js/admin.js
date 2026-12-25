@@ -82,6 +82,74 @@ export function adminView(root, cfg, onExit, notify, onSaved, onLab) {
     }
   }
 
+  async function pushConfigToGitHub() {
+    const owner = "nongdeaw18";
+    const repo = "deaw-school-fighter-v0.9.7";
+    const branch = "main";
+    const path = "config/dsf-config.json";
+    const tokenKey = "dsf-gh-token";
+    let token = "";
+    try { token = localStorage.getItem(tokenKey) || ""; } catch {}
+    if (!token) {
+      const entered = window.prompt("กรอก GitHub Personal Access Token (สิทธิ์ Contents: Read and write) สำหรับอัปโหลดขึ้น GitHub\n(ระบบจะจำไว้เฉพาะในเบราว์เซอร์เครื่องนี้):");
+      if (!entered || !entered.trim()) return notify("ยกเลิกการอัปโหลดขึ้น GitHub");
+      token = entered.trim();
+      try { localStorage.setItem(tokenKey, token); } catch {}
+    }
+    const btn = root.querySelector("#st-push-gh");
+    const prevText = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ กำลังอัปโหลด..."; }
+    try {
+      const out = { ...data, exportedAt: Date.now(), studioVersion: "0.9.15" };
+      const jsonStr = JSON.stringify(out, null, 2);
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+      const headers = {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+      };
+      let sha = undefined;
+      const getRes = await fetch(`${apiUrl}?ref=${branch}`, { headers, cache: "no-store" });
+      if (getRes.status === 401 || getRes.status === 403) {
+        try { localStorage.removeItem(tokenKey); } catch {}
+        throw new Error("GitHub Token ไม่ถูกต้องหรือไม่มีสิทธิ์เขียน repo (ล้างค่าที่จำไว้แล้ว ลองกดใหม่)");
+      }
+      if (getRes.ok) {
+        const info = await getRes.json();
+        sha = info.sha;
+      }
+      const bytes = new TextEncoder().encode(jsonStr);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i += 0x8000) {
+        bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+      }
+      const putRes = await fetch(apiUrl, {
+        method: "PUT",
+        headers: { ...headers, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: "Update config/dsf-config.json via Admin Studio",
+          content: btoa(bin),
+          branch,
+          ...(sha ? { sha } : {}),
+        }),
+      });
+      if (!putRes.ok) {
+        let detail = "";
+        try { const j = await putRes.json(); detail = j.message || ""; } catch {}
+        if (putRes.status === 401 || putRes.status === 403) {
+          try { localStorage.removeItem(tokenKey); } catch {}
+        }
+        throw new Error(`HTTP ${putRes.status} ${detail}`.trim());
+      }
+      data.exportedAt = out.exportedAt;
+      await store.saveConfig(data);
+      notify("✅ อัปโหลดขึ้น GitHub สำเร็จ! รอ ~30-60 วินาทีให้ทุกเบราว์เซอร์อัปเดต");
+    } catch (err) {
+      notify("อัปโหลดขึ้น GitHub ไม่สำเร็จ: " + (err?.message || err));
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = prevText || "🚀 อัปขึ้น GitHub"; }
+    }
+  }
+
   function exportFullConfig() {
     const out = { ...data, exportedAt: Date.now(), studioVersion: "0.9.15" };
     const blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json" });
@@ -163,7 +231,8 @@ export function adminView(root, cfg, onExit, notify, onSaved, onLab) {
             <input type="file" id="st-import" accept=".json" hidden>
           </label>
           <button type="button" id="st-sync-gh" title="ล้างแคชในเครื่องแล้วโหลดค่าล่าสุดจาก config/dsf-config.json">🔄 ซิงก์ GitHub</button>
-          <button type="button" id="st-export-gh" class="dsf-btn dsf-btn-gold">📥 Export ขึ้น GitHub</button>
+          <button type="button" id="st-push-gh" class="dsf-btn dsf-btn-gold" title="อัปโหลด config/dsf-config.json ขึ้น GitHub โดยตรงผ่าน GitHub API">🚀 อัปขึ้น GitHub</button>
+          <button type="button" id="st-export-gh" class="dsf-btn" title="ดาวน์โหลดไฟล์ dsf-config.json ลงเครื่อง">📥 Export JSON</button>
         </header>
 
         <div class="dsf-main">
@@ -198,6 +267,7 @@ export function adminView(root, cfg, onExit, notify, onSaved, onLab) {
 
     q("#st-exit").onclick = onExit;
     q("#st-sandbox").onclick = () => onLab?.();
+    q("#st-push-gh").onclick = pushConfigToGitHub;
     q("#st-export-gh").onclick = exportFullConfig;
     q("#st-webp-tog").onchange = (ev) => { useWebP = ev.target.checked; };
 
