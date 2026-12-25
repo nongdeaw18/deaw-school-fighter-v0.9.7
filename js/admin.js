@@ -69,6 +69,11 @@ export function adminView(root, cfg, onExit, notify, onSaved, onLab) {
       onSaved(clone(data));
       if (msg) notify(msg);
       updateUndoBtn();
+      try {
+        if (localStorage.getItem("dsf-gh-token")) {
+          pushConfigToGitHub({ auto: true });
+        }
+      } catch {}
     } catch (err) {
       notify("บันทึกไม่สำเร็จ: " + (err?.message || err));
     }
@@ -82,7 +87,7 @@ export function adminView(root, cfg, onExit, notify, onSaved, onLab) {
     }
   }
 
-  async function pushConfigToGitHub() {
+  async function pushConfigToGitHub({ auto = false } = {}) {
     const owner = "nongdeaw18";
     const repo = "deaw-school-fighter-v0.9.7";
     const branch = "main";
@@ -91,6 +96,7 @@ export function adminView(root, cfg, onExit, notify, onSaved, onLab) {
     let token = "";
     try { token = localStorage.getItem(tokenKey) || ""; } catch {}
     if (!token) {
+      if (auto) return;
       const entered = window.prompt("กรอก GitHub Personal Access Token (สิทธิ์ Contents: Read and write) สำหรับอัปโหลดขึ้น GitHub\n(ระบบจะจำไว้เฉพาะในเบราว์เซอร์เครื่องนี้):");
       if (!entered || !entered.trim()) return notify("ยกเลิกการอัปโหลดขึ้น GitHub");
       token = entered.trim();
