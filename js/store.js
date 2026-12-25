@@ -211,6 +211,7 @@ export async function saveConfig(cfg) {
     validate(cfg);
   }
   if (SERVER_URL?.trim()) return api("admin/config", cfg);
+  cfg.exportedAt = Date.now();
   await configDB(true,cfg);
   return cfg;
 }

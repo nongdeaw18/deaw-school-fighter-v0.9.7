@@ -1,5 +1,46 @@
 {
   "_note": "ไฟล์ตั้งค่ากลางสำหรับ GitHub Pages — กด '📥 Export ขึ้น GitHub' จากหน้า admin.html แล้วนำไฟล์มาวางทับที่นี่",
-  "exportedAt": 0,
-  "studioVersion": "0.9.15"
+  "exportedAt": 1798202545733,
+  "studioVersion": "0.9.15",
+  "looks": [
+    {
+      "id": "junior-boy",
+      "name": "ม.ต้นชาย",
+      "hair": "buzz",
+      "skin": "#eab582",
+      "shirt": "#ffffff",
+      "bottom": "#997146",
+      "female": false,
+      "sprite": "./assets/characters/junior-boy-custom.png",
+      "rows": 4,
+      "cols": 6
+    },
+    {
+      "id": "junior-girl",
+      "name": "ม.ต้นหญิง",
+      "hair": "bob",
+      "skin": "#f1c292",
+      "shirt": "#ffffff",
+      "bottom": "#263857",
+      "female": true
+    },
+    {
+      "id": "senior-boy",
+      "name": "ม.ปลายชาย",
+      "hair": "two-block",
+      "skin": "#e2ad7d",
+      "shirt": "#ffffff",
+      "bottom": "#30323c",
+      "female": false
+    },
+    {
+      "id": "senior-girl",
+      "name": "ม.ปลายหญิง",
+      "hair": "long",
+      "skin": "#f0be95",
+      "shirt": "#ffffff",
+      "bottom": "#243452",
+      "female": true
+    }
+  ]
 }
