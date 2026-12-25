@@ -1,0 +1,132 @@
+{
+  "meta": {
+    "nameTh": "นักสู้โรงเรียนเดียว",
+    "nameEn": "Deaw School Fighter",
+    "packageName": "deaw-school-fighter",
+    "version": "0.9.11",
+    "schemaVersion": "0.9.11",
+    "baseVersion": "0.9.0",
+    "zipFileName": "deaw-school-fighter-v0.9.11.zip",
+    "releaseScope": "code-only-patch (graphics, character/monster effects, audio, and real runtime tests deferred)"
+  },
+  "status": {
+    "codeModules": "FINALIZED_IN_ZIP",
+    "realProjectIntegration": "PENDING_EXISTING_SOURCE_REPO",
+    "graphicsAssets": "PENDING_ASSETS",
+    "audioAssets": "PENDING_ASSETS",
+    "runtimeTesting": "NOT_TESTED",
+    "firebaseStagingTesting": "NOT_TESTED",
+    "realDeviceTesting": "NOT_TESTED",
+    "room8PlayerLoadTest": "NOT_TESTED"
+  },
+  "featureFlags": {
+    "waveMode": true,
+    "coopMode": true,
+    "pvpNormalBet": true,
+    "equipmentUpgrade": true,
+    "petUpgrade": true,
+    "standUpgrade": true,
+    "teamRally": true,
+    "coreElements4": true,
+    "seasonsAndTime": true,
+    "goldMasterArmorSale": false,
+    "artifact": false,
+    "teacherElements": false,
+    "specialElementWeapons": false,
+    "lightDarkElementalStones": false,
+    "directTransfer": false,
+    "marketplace": false,
+    "playerTrade": false,
+    "targetedSale": false,
+    "pvpItemSnatch": false,
+    "demonLordInPvp": false
+  },
+  "lockedUiPayload": {
+    "locked": true,
+    "badgeText": "รอเปิดใช้งาน",
+    "readOnlyDetails": true
+  },
+  "confirmedClassMapping": {
+    "archer": {
+      "displayName": "นักธนู (Archer)",
+      "appearance": "ผู้หญิงผมสั้น",
+      "colIndex": 0
+    },
+    "sword": {
+      "displayName": "ไฟต์เตอร์ (Fighter)",
+      "appearance": "ผู้ชายผมตั้ง",
+      "colIndex": 1
+    },
+    "mage": {
+      "displayName": "นักเวท (Mage)",
+      "appearance": "ผู้หญิงผมหางม้า",
+      "colIndex": 2
+    },
+    "guardian": {
+      "displayName": "แทงค์ (Tank)",
+      "appearance": "ผู้ชายหัวเกรียน",
+      "colIndex": 3
+    }
+  },
+  "assetHookManifest": {
+    "status": "PENDING_ASSETS",
+    "note": "No image/audio binaries or synthesized audio included. Fill URLs/paths when character/monster effects & audio phase begins.",
+    "sprites": {
+      "archer": {
+        "sheetKey": "pending:char_archer_sheet",
+        "grid": "4x6",
+        "colIndex": 0,
+        "appearance": "ผู้หญิงผมสั้น",
+        "weaponIcons": []
+      },
+      "sword": {
+        "sheetKey": "pending:char_sword_sheet",
+        "grid": "4x6",
+        "colIndex": 1,
+        "appearance": "ผู้ชายผมตั้ง",
+        "weaponIcons": []
+      },
+      "mage": {
+        "sheetKey": "pending:char_mage_sheet",
+        "grid": "4x6",
+        "colIndex": 2,
+        "appearance": "ผู้หญิงผมหางม้า",
+        "weaponIcons": []
+      },
+      "guardian": {
+        "sheetKey": "pending:char_guardian_sheet",
+        "grid": "4x6",
+        "colIndex": 3,
+        "appearance": "ผู้ชายหัวเกรียน",
+        "weaponIcons": []
+      }
+    },
+    "stands": [
+      "pending:stand_math",
+      "pending:stand_science",
+      "pending:stand_thai",
+      "pending:stand_social",
+      "pending:stand_pe",
+      "pending:stand_art",
+      "pending:stand_agri",
+      "pending:stand_english"
+    ],
+    "monsters": "pending:stage1_monsters_4x3",
+    "vfx": "pending:transparent_vfx_layers",
+    "bossDemonLord": "pending:demon_lord_long_khaki_pants_no_insignia",
+    "audio": {
+      "enabledByDefault": false,
+      "policy": "uploaded-only-no-synthesis",
+      "keys": {}
+    }
+  },
+  "integrationTargets": {
+    "classesAndWeapons": "js/data/classes.js -> import classes-and-weapons-v0.9.11.js",
+    "migration": "server/migrations/ -> import migration-v0.9.0-to-v0.9.11.js",
+    "economyAndHonor": "server/economy/ -> import coop-economy-honor-v0.9.11.js",
+    "combatAiDrops": "js/shared/ + server/sim/ -> import combat-ai-drops-v0.9.11.js",
+    "tradingAndPvp": "server/multiplayer/ -> import trading-and-pvp-server-v0.9.11.js",
+    "adminController": "js/admin/ + server/admin/ -> import admin-dashboard-controller-v0.9.11.js",
+    "firebaseRules": "database.rules.json -> merge firebase-realtime.rules.v0.9.11.json"
+  }
+}

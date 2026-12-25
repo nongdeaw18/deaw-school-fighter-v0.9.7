@@ -1,0 +1,374 @@
+{
+  "version": "1.0.0-phase1to5",
+  "meta": {
+    "project": "นักสู้โรงเรียนเดียว (Deaw School Fighter)",
+    "phasesIncluded": [
+      "1: Undo/Reset Guardrails",
+      "2: In-Menu Live Test Mode",
+      "3: Grid Zones & 8 Shape Templates + Channel ID Binding",
+      "4: 3-Layer Stage (L3/L2 ON, L1 OFF default)",
+      "5: Unified Template System (All Categories + Binding Hub)"
+    ],
+    "phaseExcluded": "6: HUD & Sensor Customization (Deferred to separate version)"
+  },
+  "stages": [
+    {
+      "id": "stage_courtyard",
+      "name": "ลานเสาธง",
+      "grid": {
+        "cols": 16,
+        "rows": 8,
+        "fallbackBounds": {
+          "minX": 60,
+          "maxX": 1220,
+          "minY": 280,
+          "maxY": 680
+        },
+        "cells": [
+          [
+            "W",
+            "W",
+            "W",
+            "W",
+            "W",
+            "W",
+            "W",
+            "W",
+            "W",
+            "W",
+            "W",
+            "W",
+            "W",
+            "W",
+            "W",
+            "W"
+          ],
+          [
+            "W",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            "W"
+          ],
+          [
+            "W",
+            ".",
+            "S",
+            "S",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            "B",
+            "B",
+            ".",
+            "W"
+          ],
+          [
+            "W",
+            ".",
+            "P",
+            "P",
+            "P",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            "P",
+            "P",
+            ".",
+            "W"
+          ],
+          [
+            "W",
+            ".",
+            "P",
+            "P",
+            "P",
+            "T",
+            "T",
+            ".",
+            ".",
+            "SW",
+            "P",
+            "P",
+            "P",
+            ".",
+            ".",
+            "W"
+          ],
+          [
+            "W",
+            ".",
+            "P",
+            "H",
+            "H",
+            "T",
+            "T",
+            ".",
+            ".",
+            "SW",
+            "P",
+            "D",
+            "D",
+            ".",
+            ".",
+            "W"
+          ],
+          [
+            "W",
+            ".",
+            "P",
+            "P",
+            "P",
+            "P",
+            "P",
+            "P",
+            "P",
+            "P",
+            "P",
+            "D",
+            "D",
+            ".",
+            ".",
+            "W"
+          ],
+          [
+            "W",
+            "W",
+            "W",
+            "W",
+            "W",
+            "W",
+            "W",
+            "W",
+            "W",
+            "W",
+            "W",
+            "W",
+            "W",
+            "W",
+            "W",
+            "W"
+          ]
+        ],
+        "bindings": [
+          {
+            "id": "bind_1",
+            "channelId": "CH-01",
+            "sourceZone": "SW",
+            "targetZone": "T",
+            "trigger": "step",
+            "cooldownMs": 1200,
+            "affects": [
+              "player",
+              "monster"
+            ],
+            "effect": "damage",
+            "weatherOverride": "none"
+          }
+        ]
+      },
+      "layers": {
+        "L3_background": {
+          "enabled": true,
+          "locked": false,
+          "parallax": 0.25,
+          "zoom": 1.0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "imageUrl": ""
+        },
+        "L2_midground": {
+          "enabled": true,
+          "locked": false,
+          "showGrid": true,
+          "ySort": true
+        },
+        "L1_foreground": {
+          "enabled": false,
+          "locked": false,
+          "ignoreDarkness": true,
+          "dimWithStage": false,
+          "opacity": 0.9,
+          "offsetX": 0,
+          "offsetY": 0,
+          "fx": "none",
+          "imageUrl": ""
+        }
+      },
+      "weather": {
+        "mode": "clear",
+        "darkness": 0.0,
+        "spotlight": false
+      }
+    }
+  ],
+  "templates": {
+    "characters": [
+      {
+        "id": "tpl_char_01",
+        "name": "นักเรียนสายบู๊ Lv.1",
+        "category": "characters",
+        "version": "1.0",
+        "imageUrl": "",
+        "lockedFields": [],
+        "stats": {
+          "hp": 120,
+          "speed": 5,
+          "atk": 18,
+          "range": 60,
+          "element": "fire"
+        }
+      }
+    ],
+    "guardians": [
+      {
+        "id": "tpl_guard_01",
+        "name": "ครูเกษตร (สแตนด์)",
+        "category": "guardians",
+        "version": "1.0",
+        "imageUrl": "",
+        "lockedFields": [],
+        "stats": {
+          "hp": 250,
+          "speed": 4,
+          "atk": 35,
+          "range": 110,
+          "element": "earth"
+        }
+      }
+    ],
+    "items": [
+      {
+        "id": "tpl_item_01",
+        "name": "หนังสือ EXP (สหกรณ์)",
+        "category": "items",
+        "version": "1.0",
+        "imageUrl": "",
+        "lockedFields": [],
+        "stats": {
+          "rarity": "green",
+          "power": 50,
+          "dropRate": 0.25
+        }
+      }
+    ],
+    "effects": [
+      {
+        "id": "tpl_fx_01",
+        "name": "ระเบิดไฟธาตุ",
+        "category": "effects",
+        "version": "1.0",
+        "imageUrl": "",
+        "lockedFields": [],
+        "stats": {
+          "durationMs": 450,
+          "radius": 85,
+          "shake": 6,
+          "layer": "L2"
+        }
+      }
+    ],
+    "monsters": [
+      {
+        "id": "tpl_mon_01",
+        "name": "มอนสเตอร์ Lv.1",
+        "category": "monsters",
+        "version": "1.0",
+        "imageUrl": "",
+        "lockedFields": [],
+        "stats": {
+          "hp": 80,
+          "speed": 3,
+          "atk": 10,
+          "range": 55,
+          "dropRate": 0.35,
+          "class": "melee",
+          "element": "wind"
+        }
+      }
+    ],
+    "stages": [
+      {
+        "id": "tpl_stage_01",
+        "name": "ด่านมาตรฐาน 16x8",
+        "category": "stages",
+        "version": "1.0",
+        "imageUrl": "",
+        "lockedFields": [],
+        "stats": {
+          "cols": 16,
+          "rows": 8,
+          "l1Default": false,
+          "l3Parallax": 0.25
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": "tpl_evt_01",
+        "name": "กับดักเหยียบ CH-01",
+        "category": "events",
+        "version": "1.0",
+        "imageUrl": "",
+        "lockedFields": [],
+        "stats": {
+          "channelId": "CH-01",
+          "trigger": "step",
+          "cooldownMs": 1200,
+          "effect": "damage"
+        }
+      }
+    ],
+    "badges": [
+      {
+        "id": "tpl_badge_01",
+        "name": "ป้ายแรงค์เริ่มต้น",
+        "category": "badges",
+        "version": "1.0",
+        "imageUrl": "",
+        "lockedFields": [],
+        "stats": {
+          "title": "มือใหม่ลานเสาธง",
+          "color": "#f59e0b"
+        }
+      }
+    ],
+    "bindingHub": [
+      {
+        "id": "tpl_bind_01",
+        "name": "ผูกสวิตช์เปิดกับดัก",
+        "category": "bindingHub",
+        "version": "1.0",
+        "imageUrl": "",
+        "lockedFields": [],
+        "stats": {
+          "sourceZone": "SW",
+          "targetZone": "T",
+          "channelId": "CH-01",
+          "affects": "player,monster"
+        }
+      }
+    ]
+  },
+  "customPages": []
+}

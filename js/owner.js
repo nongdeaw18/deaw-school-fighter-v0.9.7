@@ -1,0 +1,1 @@
+export const salt="a650c7370fc885a4e1c016f8e9e89bea", verifier="ff9de76212c25bf246a19beb4e0be2ba7b26f646b02593952cba81463f2e0a19";
